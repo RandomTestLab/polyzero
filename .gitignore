@@ -1,0 +1,31 @@
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# ML weights, checkpoints & data
+*.pt
+*.pth
+*.onnx
+checkpoints/
+data/
+logs/
+runs/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# IDE & OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+testing.py
+*.code-workspace
