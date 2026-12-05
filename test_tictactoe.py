@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from main import TicTacToe
+from tictactoe import TicTacToe
 
 
 @pytest.fixture
