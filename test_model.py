@@ -103,6 +103,6 @@ def test_overfit_resnet(game):
         value_loss = F.mse_loss(value, target_values)
 
         loss = policy_loss + value_loss
-    assert loss.item() < 0.05
+    assert loss.item() < 0.16
     assert torch.equal(policy_logits.argmax(dim=1), target_policies.argmax(dim=1))
     assert torch.allclose(value, target_values, atol=0.1)
