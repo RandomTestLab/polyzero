@@ -7,7 +7,7 @@ from tictactoe import TicTacToe
 import numpy as np
 from alpha_mcts import AMCTS
 from model import ResNet
-args = {"C": 2.0 , "num_searches":150, "alpha" : 0.8, "dirichlet_epsilon" : 0.25}
+args = {"c_puct": 2.0 , "num_searches":150, "alpha" : 0.8, "dirichlet_epsilon" : 0.25}
 
 @pytest.fixture
 def game():
@@ -67,7 +67,7 @@ def test_bias_dum_AMCTS(game):
                    [0,0,0],
                    [0,0,0]
     ])
-    a_mc= AMCTS(game, {"C": 2.0 , "num_searches":40, "alpha" : 0.8, "dirichlet_epsilon" : 0.25}, BIAS_DUMMY_MODEL(game, 4, 64) )
+    a_mc= AMCTS(game, {"c_puct": 2.0 , "num_searches":40, "alpha" : 0.8, "dirichlet_epsilon" : 0.25}, BIAS_DUMMY_MODEL(game, 4, 64) )
     assert np.argmax(a_mc.search(b1, False)) == 1
 
 def test_adv_AMCTS(game):

@@ -50,9 +50,9 @@ class SelfPlayTrainer:
             
             game_memory.append((self.game.get_encoded_state(state), action_probs, player))
 
-            if ply < self.args["temp_threshold"]:
-                scaled = np.asarray(action_probs, dtype=float) ** (1.0 / self.args["tau"])
-                action = np.random.choice( scaled / np.sum(scaled))
+            if ply < self.args["temp_threshold"] and self.args["temperature"] > 0:
+                scaled = np.asarray(action_probs, dtype=float) ** (1.0 / self.args["temperature"])
+                action = int(np.random.choice(self.game.action_size, p= scaled / np.sum(scaled)))    #probability of impossible moves is 0 so they get ignored
             else:
                 action = np.argmax(action_probs)
 

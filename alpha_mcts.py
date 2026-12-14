@@ -20,9 +20,9 @@ class Node:
     # value is from child perspective
     def get_puct(self, child):
         if child.visit_count >0:
-            puct = -(child.value_sum/child.visit_count) + self.args["C"] * child.prior * math.sqrt(self.visit_count)/(1+ child.visit_count)
+            puct = -(child.value_sum/child.visit_count) + self.args["c_puct"] * child.prior * math.sqrt(self.visit_count)/(1+ child.visit_count)
         else:
-            puct = self.args["C"] * child.prior * math.sqrt(self.visit_count)/(1+ child.visit_count)
+            puct = self.args["c_puct"] * child.prior * math.sqrt(self.visit_count)/(1+ child.visit_count)
         return puct
     
     def select(self):
@@ -79,7 +79,7 @@ class AMCTS:
         policy, value = self._evaluate(root.state, root.expandable_moves)        
         if add_noise:
             legal_mask = root.expandable_moves.astype(bool)
-            noise = np.random.dirichlet([self.args["alpha"]] * len(root.expandable_moves))
+            noise = np.random.dirichlet([self.args["alpha"]] * int(legal_mask.sum()))
             eps = self.args["dirichlet_epsilon"]
             policy[legal_mask] = (1 - eps) * policy[legal_mask] + eps * noise
 
