@@ -84,15 +84,16 @@ class SelfPlayTrainer:
         for _ in range(self.epochs_per_iter):
             samples = list(memory)
             random.shuffle(samples)
+            device = self.device
             for start in range(0, len(samples), self.args["batch_size"]):
                 batch = samples[start : start + self.args["batch_size"]]        #creating mini batches
                 if len(batch) < 2:  #if B==1, then variance isn't possible
                     continue
 
                 states, pis, zs = zip(*batch)
-                states_t = torch.tensor(np.array(states),dtype = torch.float32)
-                policy_targets_t = torch.tensor(np.array(pis),dtype = torch.float32)
-                value_targets_t = torch.tensor(np.array(zs),dtype = torch.float32).view(-1,1) #changes the dimension if needed, -1 means autocalculate aka (B,1)
+                states_t = torch.from_numpy(np.array(states, dtype = np.float32)).to(device )
+                policy_targets_t = torch.from_numpy(np.array(pis, dtype = np.float32)).to(device)
+                value_targets_t = torch.from_numpy(np.array(zs, dtype = np.float32)).to(device).view(-1,1) #changes the dimension if needed, -1 means autocalculate aka (B,1)
 
                 policy_logits, value_pred = self.model(states_t)
                 policy_loss = F.cross_entropy(policy_logits, policy_targets_t)

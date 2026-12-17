@@ -61,12 +61,18 @@ class AMCTS:
         self.game = game
         self.args = args
         self.model = model
+    
+    @property
+    def device(self) -> torch.device:
+        first_param = next(self.model.parameters(), None)
+        return first_param.device if first_param is not None else torch.device("cpu")
+
     @torch.no_grad()
     def _evaluate(self, state, valid_moves):
         encoded = self.game.get_encoded_state(state)
-        tensor = torch.tensor(encoded, dtype=torch.float32).unsqueeze(0)
+        x = torch.from_numpy(encoded).unsqueeze(0).to(self.device)
 
-        policy_logits, value = self.model(tensor)
+        policy_logits, value = self.model(x)
         illegal_mask = torch.as_tensor(valid_moves == 0)
         policy = torch.softmax(policy_logits.masked_fill(illegal_mask, float("-inf")), dim=-1)
 

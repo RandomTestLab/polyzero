@@ -50,7 +50,8 @@ def test_resnet(game):
 
 def test_overfit_resnet(game):
     torch.manual_seed(44)
-    model = ResNet(game, 4, 64)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model = ResNet(game, 4, 64).to(device)
     model.train()
     optimizer = torch.optim.AdamW(model.parameters(), lr = 1e-3, weight_decay=0)
     
