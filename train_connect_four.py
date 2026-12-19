@@ -15,7 +15,7 @@ def train():
     model = ResNet(game, num_res_blocks=4, C=64).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)  
     args = {
-        "checkpoint_dir": "ckpt_c4",
+        "checkpoint_dir": "/kaggle/working/ckpt_c4",
         "games_per_iter": 128,
         "num_iterations": 60,
         "temp_threshold": 12,

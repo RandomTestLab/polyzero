@@ -37,7 +37,7 @@ class ScriptedMCTS:
             policies.append(pi)
         return policies
 
-
+@pytest.fixture
 def make_trainer(tmp_path, mcts= ScriptedMCTS(9, [[0,3,1,4,2]]), **arg_overrides):
     game = TicTacToe()
     model = ResNet(game, num_res_blocks =1 , C =16)
@@ -309,3 +309,67 @@ def test_smoke_test(tmp_path):
 
     assert len(examples) == 2 * plies
     policy_loss, value_loss = trainer.train(examples)
+
+def _make_c4_trainer(ckpt_dir, buffer_size=10):
+    test_args = {
+        "checkpoint_dir": ckpt_dir,
+        "games_per_iter": 1,
+        "num_iterations": 1,
+        "temp_threshold": 0,
+        "temperature": 1.0,
+        "buffer_size": buffer_size,
+        "batch_size": 4,
+        "epochs_per_iter": 1,
+        "num_parallel_games": 1,
+        "augment_symmetry": False,
+        "c_puct": 2.0,
+        "num_searches": 2,
+        "alpha": 0.8,
+        "dirichlet_epsilon": 0.25,
+    }
+    game = ConnectFour()
+    model = ResNet(game, 1, 16)
+    mcts = AMCTS(game, test_args, model)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.001)
+    return SelfPlayTrainer(
+        game=game,
+        model=model,
+        optimizer=optimizer,
+        mcts=mcts,
+        args=test_args,
+    )
+
+
+def test_checkpoint_buffer_roundtrip(tmp_path):
+    t1 = _make_c4_trainer(tmp_path / "r1", buffer_size=10)
+    samples = [
+        (np.full((6, 7), i, np.float32), np.full(7, i / 7.0, np.float32), float(i))
+        for i in range(6)
+    ]
+    t1.memory.extend(samples)
+    ckpt = t1.save_checkpoint(3)
+
+    assert list((tmp_path / "r1").glob("*.tmp")) == []
+
+    # Cross-dir load + smaller buffer_size + Path in checkpoint_dir (tests safe_args)
+    t2 = _make_c4_trainer(tmp_path / "r2", buffer_size=4)
+    assert t2.load_checkpoint(ckpt) == 4
+    assert len(t2.memory) == 4 and t2.memory.maxlen == 4
+    assert [z for _, _, z in t2.memory] == [2.0, 3.0, 4.0, 5.0]
+    np.testing.assert_array_equal(t2.memory[-1][0], samples[-1][0])
+    np.testing.assert_array_equal(t2.memory[-1][1], samples[-1][1])
+    assert all(
+        torch.equal(v, t2.model.state_dict()[k])
+        for k, v in t1.model.state_dict().items()
+    )
+
+
+def test_checkpoint_buffer_edge_cases(tmp_path):
+    t = _make_c4_trainer(tmp_path / "empty")
+    ckpt = t.save_checkpoint(0)
+    assert not (tmp_path / "empty" / "latest_buffer.npz").exists()
+
+    assert t.load_checkpoint(ckpt) == 1 and len(t.memory) == 0
+
+    with pytest.raises(FileNotFoundError):
+        t.load_checkpoint(ckpt, buffer_path=tmp_path / "missing.npz")

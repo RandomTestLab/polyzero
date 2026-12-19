@@ -110,8 +110,8 @@ if __name__ == "__main__":
 
     game = ConnectFour()
     model = ResNet(game, num_res_blocks=4, C=64)
-    #ckpt = torch.load("ckpt_TTT/model_iter_19.pt", map_location="cpu", weights_only=True)
-    #model.load_state_dict(ckpt["model_state_dict"] if "model_state_dict" in ckpt else ckpt)
+    ckpt = torch.load("ckpt_c4/model_iter_0.pt", map_location="cpu", weights_only=True)
+    model.load_state_dict(ckpt["model_state_dict"] if "model_state_dict" in ckpt else ckpt)
     model.eval()
 
     raw_net, amcts_25, rand_bot, vanilla_bot = make_agents(game, model)

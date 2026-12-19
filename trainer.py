@@ -9,6 +9,7 @@ import collections
 import random
 import os
 import time
+from pathlib import Path
 
 class SPG:
     def __init__(self, game):
@@ -169,10 +170,10 @@ class SelfPlayTrainer:
                 num_batches+=1
         return total_policy_loss / num_batches, total_value_loss / num_batches
 
-    def learn(self, resume_path: str | None = None):
+    def learn(self, resume_path: str | None = None, load_buffer=True):
         start_iteration = 0
         if resume_path is not None:
-            start_iteration = self.load_checkpoint(resume_path)
+            start_iteration = self.load_checkpoint(resume_path, load_buffer)
 
         for iteration in range(start_iteration, self.num_iterations):  
             self.model.eval()
@@ -202,25 +203,84 @@ class SelfPlayTrainer:
 
             print(f"iter:{iteration} buf:{len(self.memory)} W/D/L:{outcomes[1]}/{outcomes[0]}/{outcomes[-1]} plies:{plies/self.games_per_iter :.1f} p_loss:{policy_loss:.4f} v_loss:{value_loss:.4f} sp:{self_play_time:.2f}s tr:{train_time:.2f}s")
 
-            self.save_checkpoint(iteration)
+            self.save_checkpoint(iteration, save_buffer=True)
 
+    def _save_buffer(self, path: str | Path):
+        if len(self.memory) == 0:
+            return
 
+        
+        states, pis, zs = zip(*self.memory)
+        states_arr = np.stack(states).astype(np.float32)
+        policies_arr = np.stack(pis).astype(np.float32)
+        values_arr = np.stack(zs).astype(np.float32)
 
-    def load_checkpoint(self, path):
+        tmp_path = f"{path}.tmp"
+        with open(tmp_path, "wb") as f:
+            np.savez(f, states=states_arr, policies=policies_arr, values=values_arr)
+        os.replace(tmp_path, path)
+
+    def _load_buffer(self, path: str | Path):
+        maxlen = self.args["buffer_size"]
+        with np.load(path) as data:
+            states = data["states"]
+            policies = data["policies"]
+            values = data["values"]
+        if not (len(states) == len(policies) == len(values)):
+            raise ValueError(
+                f"Mismatched buffer array lengths in {path}: "
+                f"{len(states)}, {len(policies)}, {len(values)}"
+            )
+        start = max(0, len(states) - maxlen)
+        states = states[start:].astype(np.float32, copy=False)
+        policies = policies[start:].astype(np.float32, copy=False)
+        values = values[start:]
+
+        self.memory = collections.deque(
+            (
+                (s.copy(), p.copy(), float(v))
+                for s, p, v in zip(states, policies, values)
+            ),maxlen=maxlen
+
+        )
+    def load_checkpoint(self, path, load_buffer=True, buffer_path=None):
         checkpoint = torch.load(path, map_location = self.device, weights_only = True)
         self.model.load_state_dict(checkpoint["model_state_dict"])
         self.optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
-        
+
+        if load_buffer:
+            if buffer_path is not None:
+                resolved_path = Path(buffer_path)
+                if not resolved_path.is_file():
+                    raise FileNotFoundError(f"Replay buffer not found: {resolved_path}")
+                self._load_buffer(resolved_path)
+            else:
+                resolved_path = Path(path).parent / "latest_buffer.npz"
+                if resolved_path.is_file():
+                    self._load_buffer(resolved_path)
+                else:
+                    self.memory.clear()
+                    print(
+                        f"Warning: default replay buffer not found at {resolved_path}; "
+                        "continuing with an empty memory."
+                    )
         return checkpoint["iteration"] + 1
 
-    def save_checkpoint(self, iteration: int):
+    def save_checkpoint(self, iteration: int, save_buffer=True):
         os.makedirs(self.checkpoint_dir, exist_ok = True)
         
         final_path = os.path.join(self.checkpoint_dir, f"model_iter_{iteration}.pt")
         tmp_path = final_path + ".tmp"
+        safe_args = {
+        k: str(v) if isinstance(v, Path) else v
+        for k, v in self.args.items()
+        }
         torch.save({"iteration": int(iteration),
                     "model_state_dict": self.model.state_dict(),
                     "optimizer_state_dict": self.optimizer.state_dict(),
-                    "args": self.args}, tmp_path)
+                    "args": safe_args}, tmp_path)
         os.replace(tmp_path, final_path)
+        if save_buffer:
+            buffer_path = os.path.join(self.checkpoint_dir, "latest_buffer.npz")
+            self._save_buffer(buffer_path)
         return final_path
