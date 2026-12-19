@@ -19,7 +19,7 @@ checkpoints/
 data/
 logs/
 runs/
-
+*.npz
 # Jupyter Notebooks
 .ipynb_checkpoints/
 
