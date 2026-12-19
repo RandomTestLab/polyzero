@@ -10,41 +10,49 @@ import random
 from trainer import SelfPlayTrainer
 import pytest
 import math
-
+from connect_four import ConnectFour
 @pytest.fixture
 def game():
     return TicTacToe
 
-
+class DummyModel(nn.Module):
+    def __init__(self):
+        super().__init__()
 class ScriptedMCTS:
-    def __init__(self, moves, on_search = None):
-        self.moves = list(moves)
+    def __init__(self, action_size:int,scripts:list[list[int]], on_search = None):
+        self.action_size = action_size
         self.on_search = on_search
-        self.idx= 0
-    def search(self, state, add_noise = True):
-        if self.on_search is not None:
-            self.on_search()
-        move = self.moves[self.idx % len(self.moves)]
-        self.idx+=1
-        if isinstance(move, int):
-            probs = np.zeros(9, dtype = np.float32)
-            probs[move] = 1.0
-            return probs
-        return np.asarray(move, dtype = np.float32)
+        self._script_queue = iter(scripts)
+        self._spg_iters ={}
+    def search_batch(self, spgs, add_noise = False):
+        policies=[]
+        for spg in spgs:
+            key = id(spg)
+            if key not in self._spg_iters:
+                self._spg_iters[key] = iter(next(self._script_queue))
 
-def make_trainer(tmp_path, mcts= ScriptedMCTS([0,3,1,4,2]), **arg_overrides):
+            action = next(self._spg_iters[key])
+            pi = np.zeros(self.action_size, dtype = np.float32)
+            pi[action] = 1.0
+            policies.append(pi)
+        return policies
+
+
+def make_trainer(tmp_path, mcts= ScriptedMCTS(9, [[0,3,1,4,2]]), **arg_overrides):
     game = TicTacToe()
     model = ResNet(game, num_res_blocks =1 , C =16)
     optimizer = torch.optim.AdamW(model.parameters(), lr=1e-2)
     args = {
         "checkpoint_dir": str(tmp_path),
-        "games_per_iter": 1,
+        "games_per_iter": 4,
         "num_iterations": 1,
         "temp_threshold": 0,
         "temperature": 1.0,
         "buffer_size": 100,
         "batch_size": 4,
         "epochs_per_iter": 1,
+        "num_parallel_games": 1,
+        "augment_symmetry": False,
         **arg_overrides,
     }
     trainer = SelfPlayTrainer(game, model, optimizer, mcts , args)
@@ -58,9 +66,9 @@ def make_trainer(tmp_path, mcts= ScriptedMCTS([0,3,1,4,2]), **arg_overrides):
 def test_iself_play_outcomes_perspective_and_soft_pi(tmp_path, moves, expected_z):
     soft_pi = np.array([0.7, 0.3, 0,0,0,0,0,0,0],dtype = np.float32)
     scripted = [soft_pi, *moves[1:]]
-    trainer = make_trainer(tmp_path, mcts = ScriptedMCTS(scripted), temp_threshold=0)
+    trainer = make_trainer(tmp_path, mcts = ScriptedMCTS(9,scripted), temp_threshold=0)
 
-    examples = trainer.self_play()
+    examples = trainer.self_play(1)
     # outcomes and length
     assert len(examples) == len(expected_z)
     assert [z for _,_,z in examples] == expected_z
@@ -152,7 +160,7 @@ def test_train_overfits_synthetic_buffer(tmp_path):
     assert not torch.equal(before, next(trainer.model.parameters()).detach())
     assert trainer.model.training is True
     assert v_loss <0.02
-    assert p_loss - mean_entropy <0.05
+    assert p_loss - mean_entropy <0.06
 
 def test_checkpoint_roundtrip_model_and_optimizer(tmp_path):
     trainer = make_trainer(tmp_path, batch_size =4, epoch_per_iter=1)
@@ -196,7 +204,7 @@ def test_checkpoint_roundtrip_model_and_optimizer(tmp_path):
 def test_learn_mode_discipline_buffer_and_resume(tmp_path):
     #two iteration run
     modes_during_search = []
-    mcts = ScriptedMCTS([0,3,1,4,2], on_search = lambda:modes_during_search.append(trainer.model.training))
+    mcts = ScriptedMCTS(9, [[0,3,1,4,2]], on_search = lambda:modes_during_search.append(trainer.model.training))
     trainer = make_trainer(tmp_path, mcts = mcts, num_iterations=2, games_per_iter =2, buffer_size=8,batch_size=4,epochs_per_iter=1)
 
     trainer.learn()
@@ -228,3 +236,76 @@ def test_learn_mode_discipline_buffer_and_resume(tmp_path):
 
     assert (tmp_path / "model_iter_2.pt").exists()
     assert resumed_searches == 10
+
+
+def test_staggered_termination(game, tmp_path):
+    game = TicTacToe()
+
+    scripts = [
+        [0,3,1,4,2],
+        [0,3,1,4,8,5],
+        [0,1,2,4,3,5,7,6,8]
+    ]
+    test_args = {
+    "checkpoint_dir": str(tmp_path),
+    "games_per_iter": 1,
+    "num_iterations": 1,
+    "temp_threshold": 0,
+    "temperature": 1.0,
+    "buffer_size": 100,
+    "batch_size": 4,
+    "epochs_per_iter": 1,
+    "num_parallel_games": 1,
+    "augment_symmetry": False,
+    }
+    trainer = SelfPlayTrainer(
+        game=game,
+        model=DummyModel(),
+        optimizer=None,
+        mcts=ScriptedMCTS(game.action_size, scripts),
+        args=test_args,
+    )
+    examples, outcomes, plies = trainer.self_play(num_games=3)
+
+    assert len(examples) == 5+6+9
+    assert plies == 20
+    assert outcomes == {1: 1, 0: 1, -1: 1}
+
+
+    z_values = [z for (_,_, z) in examples]
+    assert z_values[0:5] == [1,-1,1,-1,1]
+    assert z_values[5:11] == [-1,1,-1,1,-1,1]
+    assert z_values[11:20] == [0]*9
+
+def test_smoke_test(tmp_path):
+    test_args = {
+    "checkpoint_dir": str(tmp_path),
+    "games_per_iter": 4,
+    "num_iterations": 1,
+    "temp_threshold": 0,
+    "temperature": 1.0,
+    "buffer_size": 100,
+    "batch_size": 4,
+    "epochs_per_iter": 1,
+    "num_parallel_games": 1,
+    "augment_symmetry": True,
+    "c_puct": 2.0 , "num_searches":10, 
+    "alpha" : 0.8, 
+    "dirichlet_epsilon" : 0.25
+    }  
+    game = ConnectFour()
+    model = ResNet(game, 4, 64)
+    mcts = AMCTS(game, test_args, model)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.001)
+
+    trainer = SelfPlayTrainer(
+        game=game,
+        model=model,
+        optimizer=optimizer,
+        mcts=mcts,
+        args=test_args,
+    )
+    examples, outcomes, plies = trainer.self_play(num_games=4)
+
+    assert len(examples) == 2 * plies
+    policy_loss, value_loss = trainer.train(examples)

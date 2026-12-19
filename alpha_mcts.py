@@ -73,10 +73,85 @@ class AMCTS:
         x = torch.from_numpy(encoded).unsqueeze(0).to(self.device)
 
         policy_logits, value = self.model(x)
-        illegal_mask = torch.as_tensor(valid_moves == 0)
+        illegal_mask = torch.as_tensor(valid_moves == 0, dtype=torch.bool, device=self.device)
         policy = torch.softmax(policy_logits.masked_fill(illegal_mask, float("-inf")), dim=-1)
 
         return policy.squeeze(0).cpu().numpy(), value.item()   
+    @torch.no_grad()
+    def _evaluate_batch(self,states, valid_moves_list):
+        encoded = self.game.get_encoded_state(np.asarray(states))
+        x = torch.from_numpy(encoded).to(self.device)
+
+        policy_logits, values = self.model(x)
+        illegal_mask = torch.as_tensor(
+            np.stack(valid_moves_list, axis = 0) == 0,
+            dtype=torch.bool,
+            device=self.device
+            )
+        policies = torch.softmax(policy_logits.masked_fill(illegal_mask, float("-inf")), dim=-1)
+
+        return policies.cpu().numpy(), values.squeeze(-1).cpu().numpy()
+
+    @torch.no_grad()
+    def search_batch(self, spgs, add_noise: bool = False):
+        self.model.eval()
+        for spg in spgs:
+            spg.root = Node(self.game, self.args, spg.state)
+
+        policies, values = self._evaluate_batch(
+            [spg.root.state for spg in spgs],
+            [spg.root.expandable_moves for spg in spgs]
+        )
+
+        for i, spg in enumerate(spgs):
+            policy = policies[i]
+            if add_noise:
+                legal_mask = spg.root.expandable_moves.astype(bool)
+                noise = np.random.dirichlet([self.args["alpha"]] * int(legal_mask.sum()))
+                eps = self.args["dirichlet_epsilon"]
+                policy[legal_mask] = (1 - eps) * policy[legal_mask] + eps * noise
+            spg.root.expand(policy)
+            spg.root.backpropagate(float(values[i]))
+
+        for i in range(0, self.args["num_searches"]):
+            expandable_spgs = []
+            for spg in spgs:
+                node = spg.root
+                while node.is_fully_expanded(): # keeps traversing the tree till we reach a terminal node
+                    node = node.select()
+
+                value, is_terminal = self.game.get_value_and_terminated(node.state, node.action_taken)
+
+                if is_terminal: node.backpropagate(-value)
+                else:   
+                    spg.node = node
+                    expandable_spgs.append(spg)
+
+            if expandable_spgs:
+                policies, values = self._evaluate_batch(
+                    [spg.node.state for spg in expandable_spgs],
+                    [spg.node.expandable_moves for spg in expandable_spgs]
+                )
+
+                for i, spg in enumerate(expandable_spgs):
+                    spg.node.expand(policies[i])
+                    spg.node.backpropagate(float(values[i]))      
+
+        action_probs_batch = []
+        for spg in spgs:
+            action_probs = np.zeros(self.game.action_size, dtype = np.float32)
+
+            for child in spg.root.children:
+                action_probs[child.action_taken] = child.visit_count
+
+            action_probs /= np.sum(action_probs)
+
+            action_probs_batch.append(action_probs)
+            spg.root = None
+            spg.node = None
+
+        return action_probs_batch      
+
     @torch.no_grad()
     def search(self, state, add_noise : bool = False):
         self.model.eval()
@@ -115,4 +190,3 @@ class AMCTS:
         action_probs /= np.sum(action_probs)
 
         return action_probs
-

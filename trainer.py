@@ -10,6 +10,14 @@ import random
 import os
 import time
 
+class SPG:
+    def __init__(self, game):
+        self.state = game.get_initial_state()
+        self.memory = []
+        self.root = None
+        self.node = None
+
+
 class SelfPlayTrainer:
     def __init__(self, game, model, optimizer, mcts, args):
         self.game = game
@@ -21,8 +29,10 @@ class SelfPlayTrainer:
         
         self.checkpoint_dir = self.args["checkpoint_dir"]
         self.games_per_iter = self.args["games_per_iter"]
+        self.num_parallel_games = self.args["num_parallel_games"]
         self.num_iterations = self.args["num_iterations"]
-
+        self.augment_symmetry = self.args["augment_symmetry"]
+        
         self.temp_threshold = self.args["temp_threshold"]
         self.temperature = self.args["temperature"]
         
@@ -36,6 +46,55 @@ class SelfPlayTrainer:
         return first_param.device if first_param is not None else torch.device("cpu")
     
     @torch.no_grad()
+    def self_play(self, num_games: int) -> list[tuple]:
+        self.model.eval()
+        active_spgs = [SPG(self.game) for _ in range(num_games)]
+        batch_outcomes = {1: 0, 0:0, -1: 0}
+        batch_plies = 0
+        is_terminal = False
+        player = 1
+        ply = 0
+        return_memory = []   #check type of dict
+
+        while active_spgs:
+            policies = self.mcts.search_batch(active_spgs, True)
+
+            for i in range(len(active_spgs)-1, -1, -1):
+                spg = active_spgs[i]
+                pi = policies[i]
+
+                spg.memory.append((self.game.get_encoded_state(spg.state), pi, player))
+
+                #Apply temperature (based on ply) and sampe a python int action
+                if ply < self.args["temp_threshold"] and self.args["temperature"] > 0:
+                    scaled = np.asarray(pi, dtype=float) ** (1.0 / self.args["temperature"])
+                    action = int(np.random.choice(self.game.action_size, p= scaled / np.sum(scaled)))    #probability of impossible moves is 0 so they get ignored
+                else:
+                    action = int(np.argmax(pi))
+
+                spg.state = self.game.get_next_state(spg.state, action)
+
+                value, is_terminal = self.game.get_value_and_terminated(spg.state, action)
+
+                if is_terminal:
+                    p1_outcome = int(value if player == 1 else -value)
+                    batch_outcomes[p1_outcome] += 1
+                    batch_plies += len(spg.memory)
+                    for hist_state, hist_pi, hist_player in spg.memory:
+                        outcome = value if hist_player == player else -value
+                        return_memory.append((hist_state, hist_pi, outcome))
+                        if self.augment_symmetry:
+                            return_memory.append((hist_state[:, ::-1].copy(), hist_pi[::-1].copy(), outcome))   #Connect-4 is LR symmetric
+                    active_spgs.pop(i)
+                else:
+                    spg.state = self.game.flip_perspective(spg.state)
+
+            player *= -1
+            ply += 1
+
+        return return_memory, batch_outcomes, batch_plies  
+
+    """     @torch.no_grad()
     def self_play(self):
         self.model.eval()
 
@@ -71,7 +130,7 @@ class SelfPlayTrainer:
             else:
                 game_memory[i] = (game_memory[i][0], game_memory[i][1], -value)
 
-        return game_memory
+        return game_memory """
 
 
     def train(self, memory):
@@ -117,17 +176,23 @@ class SelfPlayTrainer:
 
         for iteration in range(start_iteration, self.num_iterations):  
             self.model.eval()
-
+            games_remaining = self.games_per_iter
             outcomes = {1: 0, 0: 0, -1: 0}
             plies = 0
             t0 = time.perf_counter()
             with torch.no_grad():
-                for _ in range(self.games_per_iter):
-                    game_examples = self.self_play()
-                    self.memory.extend(game_examples)
-                    outcomes[game_examples[0][2]] +=1 # 1 line tally of game outcomes
-                    plies += len(game_examples)
+                while games_remaining > 0:
+                    batch_games = min(games_remaining, self.num_parallel_games)
+                    batch_examples, batch_outcomes, batch_plies = self.self_play(batch_games)
+                    self.memory.extend(batch_examples)
+
+                    for k in (1, 0, -1):
+                        outcomes[k] += batch_outcomes[k]
+
+                    plies+= batch_plies
+                    games_remaining -= batch_games
                 self_play_time = time.perf_counter() - t0
+            
             if len(self.memory) < 2: continue
             t1 = time.perf_counter()
 
