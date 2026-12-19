@@ -19,6 +19,7 @@ checkpoints/
 data/
 logs/
 runs/
+ckpt_c4/
 *.npz
 # Jupyter Notebooks
 .ipynb_checkpoints/
