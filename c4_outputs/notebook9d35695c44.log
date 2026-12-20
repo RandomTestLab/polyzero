@@ -1,0 +1,240 @@
+[{"stream_name":"stderr","time":9.513145498,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.513185303,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.513190766,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.513194287,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.113957527,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.113986996,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.113992887,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.113997125,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.433793279,"data":"Cloning into '/kaggle/tmp/repo'...\r\n"}
+,{"stream_name":"stdout","time":12.094032491,"data":"remote: Enumerating objects: 29, done.\u001b[K\r\n"}
+,{"stream_name":"stdout","time":12.094051511,"data":"remote: Counting objects:   3% (1/29)\u001b[K\rremote: Counting objects:   6% (2/29)\u001b[K\rremote: Counting objects:  10% (3/29)\u001b[K\rremote: Counting objects:  13% (4/29)\u001b[K\rremote: Counting objects:  17% (5/29)\u001b[K\rremote: Counting objects:  20% (6/29)\u001b[K\rremote: Counting objects:  24% (7/29)\u001b[K\rremote: Counting objects:  27% (8/29)\u001b[K\rremote: Counting objects:  31% (9/29)\u001b[K\rremote: Counting objects:  34% (10/29)\u001b[K\rremote: Counting objects:  37% (11/29)\u001b[K\rremote: Counting objects:  41% (12/29)\u001b[K\rremote: Counting objects:  44% (13/29)\u001b[K\rremote: Counting objects:  48% (14/29)\u001b[K\rremote: Counting objects:  51% (15/29)\u001b[K\rremote: Counting objects:  55% (16/29)\u001b[K\rremote: Counting objects:  58% (17/29)\u001b[K\rremote: Counting objects:  62% (18/29)\u001b[K\rremote: Counting objects:  65% (19/29)\u001b[K\rremote: Counting objects:  68% (20/29)\u001b[K\rremote: Counting objects:  72% (21/29)\u001b[K\rremote: Counting objects:  75% (22/29)\u001b[K\rremote: Counting objects:  79% (23/29)\u001b[K\rremote: Counting objects:  82% (24/29)\u001b[K\rremote: Counting objects:  86% (25/29)\u001b[K\rremote: Counting objects:  89% (26/29)\u001b[K\rremote: Counting objects:  93% (27/29)\u001b[K\rremote: Counting objects:  96% (28/29)\u001b[K\rremote: Counting objects: 100% (29/29)\u001b[K\rremote: Counting objects: 100% (29/29), done.\u001b[K\r\n"}
+,{"stream_name":"stdout","time":12.0942562,"data":"remote: Compressing objects:   3% (1/27)\u001b[K\rremote: Compressing objects:   7% (2/27)\u001b[K\rremote: Compressing objects:  11% (3/27)\u001b[K\rremote: Compressing objects:  14% (4/27)\u001b[K\rremote: Compressing objects:  18% (5/27)\u001b[K\rremote: Compressing objects:  22% (6/27)\u001b[K\rremote: Compressing objects:  25% (7/27)\u001b[K\rremote: Compressing objects:  29% (8/27)\u001b[K\rremote: Compressing objects:  33% (9/27)\u001b[K\rremote: Compressing objects:  37% (10/27)\u001b[K\rremote: Compressing objects:  40% (11/27)\u001b[K\rremote: Compressing objects:  44% (12/27)\u001b[K\rremote: Compressing objects:  48% (13/27)\u001b[K\rremote: Compressing objects:  51% (14/27)\u001b[K\rremote: Compressing objects:  55% (15/27)\u001b[K\rremote: Compressing objects:  59% (16/27)\u001b[K\rremote: Compressing objects:  62% (17/27)\u001b[K\rremote: Compressing objects:  66% (18/27)\u001b[K\rremote: Compressing objects:  70% (19/27)\u001b[K\rremote: Compressing objects:  74% (20/27)\u001b[K\rremote: Compressing objects:  77% (21/27)\u001b[K\rremote: Compressing objects:  81% (22/27)\u001b[K\rremote: Compressing objects:  85% (23/27)\u001b[K\rremote: Compressing objects:  88% (24/27)\u001b[K\rremote: Compressing objects:  92% (25/27)\u001b[K\rremote: Compressing objects:  96% (26/27)\u001b[K\rremote: Compressing objects: 100% (27/27)\u001b[K\rremote: Compressing objects: 100% (27/27), done.\u001b[K\r\n"}
+,{"stream_name":"stdout","time":12.094272304,"data":"Receiving objects:   3% (1/29)\rReceiving objects:   6% (2/29)\rReceiving objects:  10% (3/29)\rReceiving objects:  13% (4/29)\rReceiving objects:  17% (5/29)\rReceiving objects:  20% (6/29)\rReceiving objects:  24% (7/29)\rReceiving objects:  27% (8/29)\rremote: Total 29 (delta 5), reused 16 (delta 1), pack-reused 0 (from 0)\u001b[K\r\n"}
+,{"stream_name":"stdout","time":12.144121795,"data":"Receiving objects:  31% (9/29)\rReceiving objects:  34% (10/29)\rReceiving objects:  37% (11/29)\rReceiving objects:  41% (12/29)\rReceiving objects:  44% (13/29)\rReceiving objects:  48% (14/29)\rReceiving objects:  51% (15/29)\rReceiving objects:  55% (16/29)\rReceiving objects:  58% (17/29)\rReceiving objects:  62% (18/29)\rReceiving objects:  65% (19/29)\rReceiving objects:  68% (20/29)\rReceiving objects:  72% (21/29)\rReceiving objects:  75% (22/29)\rReceiving objects:  79% (23/29)\rReceiving objects:  82% (24/29)\rReceiving objects:  86% (25/29)\rReceiving objects:  89% (26/29)\rReceiving objects:  93% (27/29)\rReceiving objects:  96% (28/29)\rReceiving objects: 100% (29/29)\rReceiving objects: 100% (29/29), 90.43 KiB | 2.32 MiB/s, done.\r\n"}
+,{"stream_name":"stdout","time":12.144215063,"data":"Resolving deltas:   0% (0/5)\rResolving deltas:  20% (1/5)\rResolving deltas:  40% (2/5)\rResolving deltas:  60% (3/5)\rResolving deltas:  80% (4/5)\rResolving deltas: 100% (5/5)\rResolving deltas: 100% (5/5), done.\r\n"}
+,{"stream_name":"stdout","time":19.948544042,"data":"CUDA: True Tesla T4\n"}
+,{"stream_name":"stdout","time":19.948577215,"data":"/kaggle/tmp/repo\n"}
+,{"stream_name":"stdout","time":31.649341131,"data":"\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[31mF\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[31mF\u001b[0m\u001b[31mF\u001b[0m\u001b[31mF\u001b[0m\u001b[31mF\u001b[0m\u001b[31mF\u001b[0m\u001b[31mF\u001b[0m\u001b[31mF\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[31m                                             [100%]\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":31.649375659,"data":"=================================== FAILURES ===================================\r\n"}
+,{"stream_name":"stdout","time":31.649379026,"data":"\u001b[31m\u001b[1m_____________________________ test_overfit_resnet ______________________________\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":31.649381848,"data":"\r\n"}
+,{"stream_name":"stdout","time":31.64938498,"data":"game = \u003ctictactoe.TicTacToe object at 0x7f717eb7a470\u003e\r\n"}
+,{"stream_name":"stdout","time":31.649402353,"data":"\r\n"}
+,{"stream_name":"stdout","time":31.700266131,"data":"    \u001b[0m\u001b[94mdef\u001b[39;49;00m\u001b[90m \u001b[39;49;00m\u001b[92mtest_overfit_resnet\u001b[39;49;00m(game):\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700286939,"data":"        torch.manual_seed(\u001b[94m44\u001b[39;49;00m)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700291723,"data":"        device = torch.device(\u001b[33m\"\u001b[39;49;00m\u001b[33mcuda\u001b[39;49;00m\u001b[33m\"\u001b[39;49;00m \u001b[94mif\u001b[39;49;00m torch.cuda.is_available() \u001b[94melse\u001b[39;49;00m \u001b[33m\"\u001b[39;49;00m\u001b[33mcpu\u001b[39;49;00m\u001b[33m\"\u001b[39;49;00m)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700298986,"data":"        model = ResNet(game, \u001b[94m4\u001b[39;49;00m, \u001b[94m64\u001b[39;49;00m).to(device)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700315011,"data":"        model.train()\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700317662,"data":"        optimizer = torch.optim.AdamW(model.parameters(), lr = \u001b[94m1e-3\u001b[39;49;00m, weight_decay=\u001b[94m0\u001b[39;49;00m)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700320288,"data":"    \u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700322541,"data":"        state1 = torch.tensor([[\u001b[94m1\u001b[39;49;00m, \u001b[94m1\u001b[39;49;00m, \u001b[94m0\u001b[39;49;00m],\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700325076,"data":"                       [-\u001b[94m1\u001b[39;49;00m, -\u001b[94m1\u001b[39;49;00m, \u001b[94m0\u001b[39;49;00m],\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700327585,"data":"                       [\u001b[94m0\u001b[39;49;00m, \u001b[94m0\u001b[39;49;00m, \u001b[94m0\u001b[39;49;00m]])  \u001b[90m#1\u001b[39;49;00m\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700330172,"data":"        state1 = game.get_encoded_state(state1)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700332536,"data":"        state2 = torch.tensor([[\u001b[94m1\u001b[39;49;00m, \u001b[94m1\u001b[39;49;00m, -\u001b[94m1\u001b[39;49;00m],\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700335003,"data":"                       [\u001b[94m1\u001b[39;49;00m, -\u001b[94m1\u001b[39;49;00m, \u001b[94m0\u001b[39;49;00m],\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700337632,"data":"                       [-\u001b[94m1\u001b[39;49;00m, \u001b[94m0\u001b[39;49;00m, -\u001b[94m1\u001b[39;49;00m]])    \u001b[90m#-1\u001b[39;49;00m\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700340244,"data":"        state2 = game.get_encoded_state(state2)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700342574,"data":"        state3 =torch.tensor([[\u001b[94m1\u001b[39;49;00m, \u001b[94m1\u001b[39;49;00m, -\u001b[94m1\u001b[39;49;00m],\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700345034,"data":"                       [-\u001b[94m1\u001b[39;49;00m, -\u001b[94m1\u001b[39;49;00m, \u001b[94m1\u001b[39;49;00m],\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700347472,"data":"                       [-\u001b[94m1\u001b[39;49;00m, \u001b[94m1\u001b[39;49;00m, \u001b[94m0\u001b[39;49;00m]]) \u001b[90m#0\u001b[39;49;00m\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700350058,"data":"        state3 = game.get_encoded_state(state3)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700352289,"data":"    \u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700354449,"data":"        state4 =torch.tensor([[\u001b[94m1\u001b[39;49;00m, \u001b[94m1\u001b[39;49;00m, -\u001b[94m1\u001b[39;49;00m],\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700357755,"data":"                       [-\u001b[94m1\u001b[39;49;00m, -\u001b[94m1\u001b[39;49;00m, \u001b[94m1\u001b[39;49;00m],\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700360236,"data":"                       [\u001b[94m1\u001b[39;49;00m, \u001b[94m1\u001b[39;49;00m, \u001b[94m0\u001b[39;49;00m]])  \u001b[90m#1\u001b[39;49;00m\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700362781,"data":"        state4 = game.get_encoded_state(state4)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700365889,"data":"        state = np.stack(\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700370829,"data":"                    (state1, state2, state3, state4)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700373261,"data":"                ).astype(np.float32)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700375602,"data":"    \u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700377736,"data":"        state = torch.tensor(np.stack(\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700380102,"data":"                    (state1, state2, state3, state4)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700382346,"data":"                ),dtype = torch.float32)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700384986,"data":"        target_policies= torch.tensor([[\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m1\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m],\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700387961,"data":"                                   [\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m1\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m],\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700390961,"data":"                                   [\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m1\u001b[39;49;00m],\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700393806,"data":"                                   [\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m0\u001b[39;49;00m,\u001b[94m1\u001b[39;49;00m]], dtype= torch.float32)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700396701,"data":"        target_values = torch.tensor([[\u001b[94m1\u001b[39;49;00m],[-\u001b[94m1\u001b[39;49;00m],[\u001b[94m0\u001b[39;49;00m],[\u001b[94m1\u001b[39;49;00m]], dtype = torch.float32)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700399381,"data":"        \u001b[94mfor\u001b[39;49;00m i \u001b[95min\u001b[39;49;00m \u001b[96mrange\u001b[39;49;00m(\u001b[94m200\u001b[39;49;00m):\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700401984,"data":"            optimizer.zero_grad()\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700404226,"data":"\u003e           policy_logits, value = model(state)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700406526,"data":"                                   ^^^^^^^^^^^^\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700408782,"data":"\r\n"}
+,{"stream_name":"stdout","time":31.700410925,"data":"\u001b[1m\u001b[31mtest_model.py\u001b[0m:89: \r\n"}
+,{"stream_name":"stdout","time":31.700413499,"data":"_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \r\n"}
+,{"stream_name":"stdout","time":31.700415862,"data":"\u001b[1m\u001b[31m/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\u001b[0m:1779: in _wrapped_call_impl\r\n"}
+,{"stream_name":"stdout","time":31.700418284,"data":"    \u001b[0m\u001b[94mreturn\u001b[39;49;00m \u001b[96mself\u001b[39;49;00m._call_impl(*args, **kwargs)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700422663,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700425049,"data":"\u001b[1m\u001b[31m/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\u001b[0m:1790: in _call_impl\r\n"}
+,{"stream_name":"stdout","time":31.700427453,"data":"    \u001b[0m\u001b[94mreturn\u001b[39;49;00m forward_call(*args, **kwargs)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700429839,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700432073,"data":"\u001b[1m\u001b[31mmodel.py\u001b[0m:22: in forward\r\n"}
+,{"stream_name":"stdout","time":31.700434303,"data":"    \u001b[0mx = \u001b[96mself\u001b[39;49;00m.start_conv(x)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700436692,"data":"        ^^^^^^^^^^^^^^^^^^\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700438944,"data":"\u001b[1m\u001b[31m/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\u001b[0m:1779: in _wrapped_call_impl\r\n"}
+,{"stream_name":"stdout","time":31.700441313,"data":"    \u001b[0m\u001b[94mreturn\u001b[39;49;00m \u001b[96mself\u001b[39;49;00m._call_impl(*args, **kwargs)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700443699,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700445909,"data":"\u001b[1m\u001b[31m/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\u001b[0m:1790: in _call_impl\r\n"}
+,{"stream_name":"stdout","time":31.700448261,"data":"    \u001b[0m\u001b[94mreturn\u001b[39;49;00m forward_call(*args, **kwargs)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700450566,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700452801,"data":"\u001b[1m\u001b[31m/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py\u001b[0m:553: in forward\r\n"}
+,{"stream_name":"stdout","time":31.700455136,"data":"    \u001b[0m\u001b[94mreturn\u001b[39;49;00m \u001b[96mself\u001b[39;49;00m._conv_forward(\u001b[96minput\u001b[39;49;00m, \u001b[96mself\u001b[39;49;00m.weight, \u001b[96mself\u001b[39;49;00m.bias)\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700457892,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700460191,"data":"_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \r\n"}
+,{"stream_name":"stdout","time":31.700462469,"data":"\r\n"}
+,{"stream_name":"stdout","time":31.700464564,"data":"self = Conv2d(3, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)\r\n"}
+,{"stream_name":"stdout","time":31.700466854,"data":"input = tensor([[[[1., 1., 0.],\r\n"}
+,{"stream_name":"stdout","time":31.700469033,"data":"          [0., 0., 0.],\r\n"}
+,{"stream_name":"stdout","time":31.700471181,"data":"          [0., 0., 0.]],\r\n"}
+,{"stream_name":"stdout","time":31.700475138,"data":"\r\n"}
+,{"stream_name":"stdout","time":31.700477343,"data":"         [[0., 0., 1.],\r\n"}
+,{"stream_name":"stdout","time":31.700479497,"data":"          [0., 0., 1...     [0., 0., 0.],\r\n"}
+,{"stream_name":"stdout","time":31.700481667,"data":"          [0., 0., 1.]],\r\n"}
+,{"stream_name":"stdout","time":31.700483799,"data":"\r\n"}
+,{"stream_name":"stdout","time":31.700485931,"data":"         [[0., 0., 1.],\r\n"}
+,{"stream_name":"stdout","time":31.700488177,"data":"          [1., 1., 0.],\r\n"}
+,{"stream_name":"stdout","time":31.700490404,"data":"          [0., 0., 0.]]]])\r\n"}
+,{"stream_name":"stdout","time":31.700494715,"data":"weight = Parameter containing:\r\n"}
+,{"stream_name":"stdout","time":31.700497075,"data":"tensor([[[[ 0.0845,  0.0888,  0.1262],\r\n"}
+,{"stream_name":"stdout","time":31.700499514,"data":"          [-0.1407,  0.0493,  0.0884],\r\n"}
+,{"stream_name":"stdout","time":31.700501849,"data":"          [-0.0815...,\r\n"}
+,{"stream_name":"stdout","time":31.700504123,"data":"          [-0.1906, -0.0020,  0.0129],\r\n"}
+,{"stream_name":"stdout","time":31.700506297,"data":"          [ 0.1112,  0.1405,  0.0857]]]], device='cuda:0', requires_grad=True)\r\n"}
+,{"stream_name":"stdout","time":31.700508606,"data":"bias = None\r\n"}
+,{"stream_name":"stdout","time":31.70051079,"data":"\r\n"}
+,{"stream_name":"stdout","time":31.700512909,"data":"    \u001b[0m\u001b[94mdef\u001b[39;49;00m\u001b[90m \u001b[39;49;00m\u001b[92m_conv_forward\u001b[39;49;00m(\u001b[96mself\u001b[39;49;00m, \u001b[96minput\u001b[39;49;00m: Tensor, weight: Tensor, bias: Tensor | \u001b[94mNone\u001b[39;49;00m):\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700515926,"data":"        \u001b[94mif\u001b[39;49;00m \u001b[96mself\u001b[39;49;00m.padding_mode != \u001b[33m\"\u001b[39;49;00m\u001b[33mzeros\u001b[39;49;00m\u001b[33m\"\u001b[39;49;00m:\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700518649,"data":"            \u001b[94mreturn\u001b[39;49;00m F.conv2d(\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700559504,"data":"                F.pad(\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700563756,"data":"                    \u001b[96minput\u001b[39;49;00m, \u001b[96mself\u001b[39;49;00m._reversed_padding_repeated_twice, mode=\u001b[96mself\u001b[39;49;00m.padding_mode\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700577681,"data":"                ),\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700580021,"data":"                weight,\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.70058224,"data":"                bias,\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700584514,"data":"                \u001b[96mself\u001b[39;49;00m.stride,\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700586915,"data":"                _pair(\u001b[94m0\u001b[39;49;00m),\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700589215,"data":"                \u001b[96mself\u001b[39;49;00m.dilation,\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700591696,"data":"                \u001b[96mself\u001b[39;49;00m.groups,\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700593999,"data":"            )\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.70059621,"data":"    \u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700598397,"data":"\u003e       \u001b[94mreturn\u001b[39;49;00m F.conv2d(\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700600766,"data":"            \u001b[96minput\u001b[39;49;00m, weight, bias, \u001b[96mself\u001b[39;49;00m.stride, \u001b[96mself\u001b[39;49;00m.padding, \u001b[96mself\u001b[39;49;00m.dilation, \u001b[96mself\u001b[39;49;00m.groups\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700603519,"data":"        )\u001b[90m\u001b[39;49;00m\r\n"}
+,{"stream_name":"stdout","time":31.700605742,"data":"\u001b[1m\u001b[31mE       RuntimeError: Input type (torch.FloatTensor) and weight type (torch.cuda.FloatTensor) should be the same or input should be a MKLDNN tensor and weight is a dense tensor\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":31.700611248,"data":"\r\n"}
+,{"stream_name":"stdout","time":31.700613415,"data":"\u001b[1m\u001b[31m/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py\u001b[0m:548: RuntimeError\r\n"}
+,{"stream_name":"stdout","time":31.700615863,"data":"\u001b[31m\u001b[1m_____ test_iself_play_outcomes_perspective_and_soft_pi[moves0-expected_z0] _____\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":31.700618215,"data":"Fixture \"make_trainer\" called directly. Fixtures are not meant to be called directly,\r\n"}
+,{"stream_name":"stdout","time":31.700620539,"data":"but are created automatically when test functions request them as parameters.\r\n"}
+,{"stream_name":"stdout","time":31.700623251,"data":"See https://docs.pytest.org/en/stable/explanation/fixtures.html for more information about fixtures, and\r\n"}
+,{"stream_name":"stdout","time":31.700625558,"data":"https://docs.pytest.org/en/stable/deprecations.html#calling-fixtures-directly\r\n"}
+,{"stream_name":"stdout","time":31.700627769,"data":"\u001b[31m\u001b[1m_____ test_iself_play_outcomes_perspective_and_soft_pi[moves1-expected_z1] _____\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":31.700630086,"data":"Fixture \"make_trainer\" called directly. Fixtures are not meant to be called directly,\r\n"}
+,{"stream_name":"stdout","time":31.700632366,"data":"but are created automatically when test functions request them as parameters.\r\n"}
+,{"stream_name":"stdout","time":31.700634613,"data":"See https://docs.pytest.org/en/stable/explanation/fixtures.html for more information about fixtures, and\r\n"}
+,{"stream_name":"stdout","time":31.700637098,"data":"https://docs.pytest.org/en/stable/deprecations.html#calling-fixtures-directly\r\n"}
+,{"stream_name":"stdout","time":31.700639333,"data":"\u001b[31m\u001b[1m_____ test_iself_play_outcomes_perspective_and_soft_pi[moves2-expected_z2] _____\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":31.700641632,"data":"Fixture \"make_trainer\" called directly. Fixtures are not meant to be called directly,\r\n"}
+,{"stream_name":"stdout","time":31.700643901,"data":"but are created automatically when test functions request them as parameters.\r\n"}
+,{"stream_name":"stdout","time":31.700646143,"data":"See https://docs.pytest.org/en/stable/explanation/fixtures.html for more information about fixtures, and\r\n"}
+,{"stream_name":"stdout","time":31.700649238,"data":"https://docs.pytest.org/en/stable/deprecations.html#calling-fixtures-directly\r\n"}
+,{"stream_name":"stdout","time":31.700651498,"data":"\u001b[31m\u001b[1m____________________ test_train_exact_loss_and_edge_batches ____________________\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":31.700654033,"data":"Fixture \"make_trainer\" called directly. Fixtures are not meant to be called directly,\r\n"}
+,{"stream_name":"stdout","time":31.700656304,"data":"but are created automatically when test functions request them as parameters.\r\n"}
+,{"stream_name":"stdout","time":31.700658549,"data":"See https://docs.pytest.org/en/stable/explanation/fixtures.html for more information about fixtures, and\r\n"}
+,{"stream_name":"stdout","time":31.700660977,"data":"https://docs.pytest.org/en/stable/deprecations.html#calling-fixtures-directly\r\n"}
+,{"stream_name":"stdout","time":31.700663189,"data":"\u001b[31m\u001b[1m_____________________ test_train_overfits_synthetic_buffer _____________________\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":31.700665477,"data":"Fixture \"make_trainer\" called directly. Fixtures are not meant to be called directly,\r\n"}
+,{"stream_name":"stdout","time":31.700667838,"data":"but are created automatically when test functions request them as parameters.\r\n"}
+,{"stream_name":"stdout","time":31.700670077,"data":"See https://docs.pytest.org/en/stable/explanation/fixtures.html for more information about fixtures, and\r\n"}
+,{"stream_name":"stdout","time":31.700674374,"data":"https://docs.pytest.org/en/stable/deprecations.html#calling-fixtures-directly\r\n"}
+,{"stream_name":"stdout","time":31.700676692000002,"data":"\u001b[31m\u001b[1m________________ test_checkpoint_roundtrip_model_and_optimizer _________________\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":31.700679228,"data":"Fixture \"make_trainer\" called directly. Fixtures are not meant to be called directly,\r\n"}
+,{"stream_name":"stdout","time":31.700681488,"data":"but are created automatically when test functions request them as parameters.\r\n"}
+,{"stream_name":"stdout","time":31.700683718,"data":"See https://docs.pytest.org/en/stable/explanation/fixtures.html for more information about fixtures, and\r\n"}
+,{"stream_name":"stdout","time":31.700685992,"data":"https://docs.pytest.org/en/stable/deprecations.html#calling-fixtures-directly\r\n"}
+,{"stream_name":"stdout","time":31.700688198,"data":"\u001b[31m\u001b[1m_________________ test_learn_mode_discipline_buffer_and_resume _________________\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":31.700690493,"data":"Fixture \"make_trainer\" called directly. Fixtures are not meant to be called directly,\r\n"}
+,{"stream_name":"stdout","time":31.700692745,"data":"but are created automatically when test functions request them as parameters.\r\n"}
+,{"stream_name":"stdout","time":31.700694968,"data":"See https://docs.pytest.org/en/stable/explanation/fixtures.html for more information about fixtures, and\r\n"}
+,{"stream_name":"stdout","time":31.700697239,"data":"https://docs.pytest.org/en/stable/deprecations.html#calling-fixtures-directly\r\n"}
+,{"stream_name":"stdout","time":31.700699454,"data":"\u001b[36m\u001b[1m=========================== short test summary info ============================\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":31.700701822,"data":"\u001b[31mFAILED\u001b[0m test_model.py::\u001b[1mtest_overfit_resnet\u001b[0m - RuntimeError: Input type (torch.FloatTensor) and weight type (torch.cuda.Fl...\r\n"}
+,{"stream_name":"stdout","time":31.700704357,"data":"\u001b[31mFAILED\u001b[0m test_trainer.py::\u001b[1mtest_iself_play_outcomes_perspective_and_soft_pi[moves0-expected_z0]\u001b[0m - Failed: Fixture \"make_trainer\" called directly. Fixtures are not meant to b...\r\n"}
+,{"stream_name":"stdout","time":31.700707086,"data":"\u001b[31mFAILED\u001b[0m test_trainer.py::\u001b[1mtest_iself_play_outcomes_perspective_and_soft_pi[moves1-expected_z1]\u001b[0m - Failed: Fixture \"make_trainer\" called directly. Fixtures are not meant to b...\r\n"}
+,{"stream_name":"stdout","time":31.700709639,"data":"\u001b[31mFAILED\u001b[0m test_trainer.py::\u001b[1mtest_iself_play_outcomes_perspective_and_soft_pi[moves2-expected_z2]\u001b[0m - Failed: Fixture \"make_trainer\" called directly. Fixtures are not meant to b...\r\n"}
+,{"stream_name":"stdout","time":31.700712175,"data":"\u001b[31mFAILED\u001b[0m test_trainer.py::\u001b[1mtest_train_exact_loss_and_edge_batches\u001b[0m - Failed: Fixture \"make_trainer\" called directly. Fixtures are not meant to b...\r\n"}
+,{"stream_name":"stdout","time":31.700714691,"data":"\u001b[31mFAILED\u001b[0m test_trainer.py::\u001b[1mtest_train_overfits_synthetic_buffer\u001b[0m - Failed: Fixture \"make_trainer\" called directly. Fixtures are not meant to b...\r\n"}
+,{"stream_name":"stdout","time":31.700717488,"data":"\u001b[31mFAILED\u001b[0m test_trainer.py::\u001b[1mtest_checkpoint_roundtrip_model_and_optimizer\u001b[0m - Failed: Fixture \"make_trainer\" called directly. Fixtures are not meant to b...\r\n"}
+,{"stream_name":"stdout","time":31.700720044,"data":"\u001b[31mFAILED\u001b[0m test_trainer.py::\u001b[1mtest_learn_mode_discipline_buffer_and_resume\u001b[0m - Failed: Fixture \"make_trainer\" called directly. Fixtures are not meant to b...\r\n"}
+,{"stream_name":"stdout","time":31.700726913,"data":"\u001b[31m\u001b[31m\u001b[1m8 failed\u001b[0m, \u001b[32m20 passed\u001b[0m\u001b[31m in 10.16s\u001b[0m\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":107.613388184,"data":"iter:0 buf:5958 W/D/L:73/8/47 plies:23.3 p_loss:1.9449 v_loss:0.8138 sp:67.69s tr:0.87s\r\n"}
+,{"stream_name":"stdout","time":170.766105315,"data":"iter:1 buf:12166 W/D/L:64/8/56 plies:24.2 p_loss:1.9059 v_loss:0.7085 sp:62.40s tr:0.68s\r\n"}
+,{"stream_name":"stdout","time":232.645484705,"data":"iter:2 buf:18356 W/D/L:67/10/51 plies:24.2 p_loss:1.8439 v_loss:0.6732 sp:60.78s tr:1.02s\r\n"}
+,{"stream_name":"stdout","time":295.296861004,"data":"iter:3 buf:24442 W/D/L:67/8/53 plies:23.8 p_loss:1.7722 v_loss:0.6115 sp:61.31s tr:1.28s\r\n"}
+,{"stream_name":"stdout","time":357.146624516,"data":"iter:4 buf:30626 W/D/L:80/11/37 plies:24.2 p_loss:1.7122 v_loss:0.5660 sp:60.17s tr:1.57s\r\n"}
+,{"stream_name":"stdout","time":415.977951597,"data":"iter:5 buf:36234 W/D/L:84/4/40 plies:21.9 p_loss:1.6745 v_loss:0.5304 sp:56.80s tr:1.88s\r\n"}
+,{"stream_name":"stdout","time":468.787969651,"data":"iter:6 buf:40860 W/D/L:95/4/29 plies:18.1 p_loss:1.6449 v_loss:0.5001 sp:50.15s tr:2.08s\r\n"}
+,{"stream_name":"stdout","time":526.64041262,"data":"iter:7 buf:46270 W/D/L:89/9/30 plies:21.1 p_loss:1.6138 v_loss:0.4829 sp:55.32s tr:2.37s\r\n"}
+,{"stream_name":"stdout","time":584.83460443,"data":"iter:8 buf:50000 W/D/L:80/10/38 plies:21.0 p_loss:1.5758 v_loss:0.4557 sp:55.40s tr:2.59s\r\n"}
+,{"stream_name":"stdout","time":639.416578677,"data":"iter:9 buf:50000 W/D/L:93/10/25 plies:19.7 p_loss:1.5246 v_loss:0.4449 sp:51.79s tr:2.57s\r\n"}
+,{"stream_name":"stdout","time":709.116227534,"data":"iter:10 buf:50000 W/D/L:71/10/47 plies:26.7 p_loss:1.4786 v_loss:0.4668 sp:66.89s tr:2.61s\r\n"}
+,{"stream_name":"stdout","time":779.633472544,"data":"iter:11 buf:50000 W/D/L:58/12/58 plies:25.2 p_loss:1.4457 v_loss:0.4651 sp:67.63s tr:2.68s\r\n"}
+,{"stream_name":"stdout","time":854.775506495,"data":"iter:12 buf:50000 W/D/L:74/8/46 plies:27.4 p_loss:1.4153 v_loss:0.4601 sp:72.33s tr:2.58s\r\n"}
+,{"stream_name":"stdout","time":928.839573859,"data":"iter:13 buf:50000 W/D/L:65/14/49 plies:28.4 p_loss:1.3852 v_loss:0.4554 sp:71.23s tr:2.59s\r\n"}
+,{"stream_name":"stdout","time":1005.718243538,"data":"iter:14 buf:50000 W/D/L:61/15/52 plies:29.9 p_loss:1.3689 v_loss:0.4524 sp:74.07s tr:2.59s\r\n"}
+,{"stream_name":"stdout","time":1080.884691828,"data":"iter:15 buf:50000 W/D/L:68/8/52 plies:29.3 p_loss:1.3401 v_loss:0.4575 sp:72.35s tr:2.59s\r\n"}
+,{"stream_name":"stdout","time":1155.80275836,"data":"iter:16 buf:50000 W/D/L:54/14/60 plies:29.6 p_loss:1.3326 v_loss:0.4430 sp:72.07s tr:2.58s\r\n"}
+,{"stream_name":"stdout","time":1228.377370236,"data":"iter:17 buf:50000 W/D/L:60/17/51 plies:28.9 p_loss:1.3089 v_loss:0.4143 sp:69.77s tr:2.58s\r\n"}
+,{"stream_name":"stdout","time":1302.611996456,"data":"iter:18 buf:50000 W/D/L:72/21/35 plies:29.8 p_loss:1.2807 v_loss:0.3906 sp:71.37s tr:2.64s\r\n"}
+,{"stream_name":"stdout","time":1380.609412615,"data":"iter:19 buf:50000 W/D/L:68/20/40 plies:30.8 p_loss:1.2675 v_loss:0.3788 sp:75.19s tr:2.58s\r\n"}
+,{"stream_name":"stdout","time":1460.381114948,"data":"iter:20 buf:50000 W/D/L:63/19/46 plies:32.5 p_loss:1.2606 v_loss:0.3844 sp:76.89s tr:2.58s\r\n"}
+,{"stream_name":"stdout","time":1538.25658328,"data":"iter:21 buf:50000 W/D/L:55/29/44 plies:31.8 p_loss:1.2302 v_loss:0.3554 sp:75.08s tr:2.59s\r\n"}
+,{"stream_name":"stdout","time":1615.863437617,"data":"iter:22 buf:50000 W/D/L:60/23/45 plies:32.0 p_loss:1.2084 v_loss:0.3510 sp:74.80s tr:2.60s\r\n"}
+,{"stream_name":"stdout","time":1695.139344331,"data":"iter:23 buf:50000 W/D/L:55/25/48 plies:32.4 p_loss:1.1886 v_loss:0.3385 sp:76.42s tr:2.60s\r\n"}
+,{"stream_name":"stdout","time":1771.332939944,"data":"iter:24 buf:50000 W/D/L:57/28/43 plies:31.0 p_loss:1.1714 v_loss:0.3394 sp:73.37s tr:2.59s\r\n"}
+,{"stream_name":"stdout","time":1850.234842624,"data":"iter:25 buf:50000 W/D/L:50/29/49 plies:32.7 p_loss:1.1457 v_loss:0.3319 sp:76.16s tr:2.56s\r\n"}
+,{"stream_name":"stdout","time":1929.918115339,"data":"iter:26 buf:50000 W/D/L:48/31/49 plies:33.3 p_loss:1.1139 v_loss:0.3218 sp:76.84s tr:2.59s\r\n"}
+,{"stream_name":"stdout","time":2010.008508914,"data":"iter:27 buf:50000 W/D/L:48/48/32 plies:33.6 p_loss:1.0888 v_loss:0.3064 sp:77.29s tr:2.57s\r\n"}
+,{"stream_name":"stdout","time":2088.960327755,"data":"iter:28 buf:50000 W/D/L:48/34/46 plies:32.3 p_loss:1.0901 v_loss:0.3137 sp:76.14s tr:2.56s\r\n"}
+,{"stream_name":"stdout","time":2166.399111169,"data":"iter:29 buf:50000 W/D/L:57/20/51 plies:31.9 p_loss:1.0850 v_loss:0.3265 sp:74.61s tr:2.59s\r\n"}
+,{"stream_name":"stdout","time":2244.370081935,"data":"iter:30 buf:50000 W/D/L:53/33/42 plies:32.2 p_loss:1.0779 v_loss:0.3098 sp:75.15s tr:2.61s\r\n"}
+,{"stream_name":"stdout","time":2318.809762206,"data":"iter:31 buf:50000 W/D/L:47/27/54 plies:30.6 p_loss:1.0767 v_loss:0.3166 sp:71.66s tr:2.57s\r\n"}
+,{"stream_name":"stdout","time":2390.373294362,"data":"iter:32 buf:50000 W/D/L:73/24/31 plies:27.6 p_loss:1.0688 v_loss:0.3065 sp:68.75s tr:2.58s\r\n"}
+,{"stream_name":"stdout","time":2468.098277169,"data":"iter:33 buf:50000 W/D/L:56/15/57 plies:31.0 p_loss:1.0862 v_loss:0.3449 sp:74.88s tr:2.59s\r\n"}
+,{"stream_name":"stdout","time":2547.936484758,"data":"iter:34 buf:50000 W/D/L:68/17/43 plies:31.6 p_loss:1.0926 v_loss:0.3508 sp:76.96s tr:2.68s\r\n"}
+,{"stream_name":"stdout","time":2628.036354325,"data":"iter:35 buf:50000 W/D/L:48/30/50 plies:31.2 p_loss:1.0884 v_loss:0.3464 sp:77.21s tr:2.64s\r\n"}
+,{"stream_name":"stdout","time":2712.549677475,"data":"iter:36 buf:50000 W/D/L:63/33/32 plies:32.9 p_loss:1.0811 v_loss:0.3397 sp:81.45s tr:2.77s\r\n"}
+,{"stream_name":"stdout","time":2796.887507522,"data":"iter:37 buf:50000 W/D/L:58/32/38 plies:32.9 p_loss:1.0747 v_loss:0.3216 sp:81.40s tr:2.67s\r\n"}
+,{"stream_name":"stdout","time":2877.542907738,"data":"iter:38 buf:50000 W/D/L:73/15/40 plies:30.8 p_loss:1.0788 v_loss:0.3282 sp:77.67s tr:2.72s\r\n"}
+,{"stream_name":"stdout","time":2963.668632594,"data":"iter:39 buf:50000 W/D/L:64/24/40 plies:32.6 p_loss:1.0666 v_loss:0.3356 sp:83.13s tr:2.72s\r\n"}
+,{"stream_name":"stdout","time":3046.964737822,"data":"iter:40 buf:50000 W/D/L:64/26/38 plies:31.8 p_loss:1.0509 v_loss:0.3263 sp:80.34s tr:2.70s\r\n"}
+,{"stream_name":"stdout","time":3133.422712608,"data":"iter:41 buf:50000 W/D/L:65/38/25 plies:33.6 p_loss:1.0421 v_loss:0.3133 sp:83.44s tr:2.74s\r\n"}
+,{"stream_name":"stdout","time":3217.801431166,"data":"iter:42 buf:50000 W/D/L:61/29/38 plies:31.7 p_loss:1.0342 v_loss:0.3074 sp:81.48s tr:2.63s\r\n"}
+,{"stream_name":"stdout","time":3295.860392554,"data":"iter:43 buf:50000 W/D/L:74/18/36 plies:31.7 p_loss:1.0294 v_loss:0.3297 sp:75.18s tr:2.58s\r\n"}
+,{"stream_name":"stdout","time":3371.826005641,"data":"iter:44 buf:50000 W/D/L:82/18/28 plies:30.1 p_loss:1.0186 v_loss:0.3254 sp:73.15s tr:2.60s\r\n"}
+,{"stream_name":"stdout","time":3451.374508836,"data":"iter:45 buf:50000 W/D/L:58/30/40 plies:31.7 p_loss:1.0055 v_loss:0.3141 sp:76.67s tr:2.61s\r\n"}
+,{"stream_name":"stdout","time":3529.642090865,"data":"iter:46 buf:50000 W/D/L:75/19/34 plies:30.5 p_loss:0.9957 v_loss:0.3216 sp:75.41s tr:2.62s\r\n"}
+,{"stream_name":"stdout","time":3602.412472653,"data":"iter:47 buf:50000 W/D/L:73/20/35 plies:27.1 p_loss:0.9849 v_loss:0.3205 sp:69.83s tr:2.64s\r\n"}
+,{"stream_name":"stdout","time":3681.084983407,"data":"iter:48 buf:50000 W/D/L:78/19/31 plies:31.2 p_loss:0.9826 v_loss:0.3351 sp:75.88s tr:2.58s\r\n"}
+,{"stream_name":"stdout","time":3761.973339597,"data":"iter:49 buf:50000 W/D/L:45/46/37 plies:33.0 p_loss:0.9699 v_loss:0.3229 sp:78.08s tr:2.58s\r\n"}
+,{"stream_name":"stdout","time":3842.147483615,"data":"iter:50 buf:50000 W/D/L:67/28/33 plies:31.9 p_loss:0.9659 v_loss:0.3234 sp:77.28s tr:2.63s\r\n"}
+,{"stream_name":"stdout","time":3920.449635094,"data":"iter:51 buf:50000 W/D/L:47/35/46 plies:32.3 p_loss:0.9625 v_loss:0.3182 sp:75.44s tr:2.59s\r\n"}
+,{"stream_name":"stdout","time":3998.357737815,"data":"iter:52 buf:50000 W/D/L:59/29/40 plies:31.6 p_loss:0.9552 v_loss:0.3175 sp:75.10s tr:2.57s\r\n"}
+,{"stream_name":"stdout","time":4078.351195471,"data":"iter:53 buf:50000 W/D/L:57/44/27 plies:31.5 p_loss:0.9402 v_loss:0.3015 sp:77.14s tr:2.59s\r\n"}
+,{"stream_name":"stdout","time":4159.639432052,"data":"iter:54 buf:50000 W/D/L:55/35/38 plies:33.2 p_loss:0.9234 v_loss:0.2910 sp:78.50s tr:2.55s\r\n"}
+,{"stream_name":"stdout","time":4243.063191946,"data":"iter:55 buf:50000 W/D/L:51/39/38 plies:33.9 p_loss:0.9325 v_loss:0.2989 sp:80.62s tr:2.59s\r\n"}
+,{"stream_name":"stdout","time":4319.348883609,"data":"iter:56 buf:50000 W/D/L:72/27/29 plies:29.8 p_loss:0.9186 v_loss:0.2879 sp:73.43s tr:2.61s\r\n"}
+,{"stream_name":"stdout","time":4399.060054172,"data":"iter:57 buf:50000 W/D/L:80/23/25 plies:32.6 p_loss:0.9101 v_loss:0.2959 sp:76.80s tr:2.56s\r\n"}
+,{"stream_name":"stdout","time":4476.512357917,"data":"iter:58 buf:50000 W/D/L:64/39/25 plies:31.3 p_loss:0.9069 v_loss:0.2948 sp:74.71s tr:2.58s\r\n"}
+,{"stream_name":"stdout","time":4558.143941534,"data":"iter:59 buf:50000 W/D/L:52/36/40 plies:33.7 p_loss:0.9045 v_loss:0.3026 sp:78.81s tr:2.59s\r\n"}
+,{"stream_name":"stderr","time":4564.552269722,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4564.552303194,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4564.723288576,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4564.723310957,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4565.545366606,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4565.626238348,"data":"[NbConvertApp] Writing 28247 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4568.066195524,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4568.563196605,"data":"[NbConvertApp] Writing 298430 bytes to __results__.html\n"}
+]

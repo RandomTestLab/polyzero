@@ -13,12 +13,12 @@ def make_agents(game, model):
         "checkpoint_dir": "ckpt_Connect_Four",
         "games_per_iter": 60,
         "num_iterations": 20,
-        "temp_threshold": 2,
+        "temp_threshold": 0,
         "temperature": 1.0,
         "buffer_size": 3000,
         "batch_size": 64,
         "epochs_per_iter": 4,
-        "alpha": 1.0,
+        "alpha": 0.7,
         "dirichlet_epsilon": 0.0,
         "c_puct": 1.5,
         "num_searches": 25
@@ -28,7 +28,7 @@ def make_agents(game, model):
         args,
         model
     )
-    vanilla_mcts = MCTS(game, {"C": 2.0, "num_searches": 150})
+    vanilla_mcts = MCTS(game, {"C": 2.0, "num_searches": 25})
 
     def random_agent(canonical_state):
         valid = np.where(game.get_valid_moves(canonical_state) == 1)[0]
@@ -110,7 +110,7 @@ if __name__ == "__main__":
 
     game = ConnectFour()
     model = ResNet(game, num_res_blocks=4, C=64)
-    ckpt = torch.load("ckpt_c4/model_iter_0.pt", map_location="cpu", weights_only=True)
+    ckpt = torch.load("c4_outputs/ckpt_c4/model_iter_59.pt", map_location="cpu", weights_only=True)
     model.load_state_dict(ckpt["model_state_dict"] if "model_state_dict" in ckpt else ckpt)
     model.eval()
 

@@ -13,14 +13,14 @@ def train():
     game = ConnectFour()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = ResNet(game, num_res_blocks=4, C=64).to(device)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)  
+    optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=1e-4)  
     args = {
         "checkpoint_dir": "/kaggle/working/ckpt_c4",
         "games_per_iter": 128,
-        "num_iterations": 5,
+        "num_iterations": 61,
         "temp_threshold": 12,
         "temperature": 1.0,
-        "buffer_size": 50000,
+        "buffer_size": 150000,
         "batch_size": 128,
         "epochs_per_iter": 1,
         "alpha": 0.7,
@@ -33,6 +33,6 @@ def train():
     mcts = AMCTS(game, args=args, model=model) 
     trainer = SelfPlayTrainer(game, model, optimizer, mcts , args)
 
-    trainer.learn()
+    trainer.learn(resume_path="/kaggle/input/notebooks/rj54321/notebook9d35695c44/ckpt_c4/model_iter_57.pt",load_buffer=True)
 if __name__ == "__main__":
     train()

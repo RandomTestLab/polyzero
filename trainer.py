@@ -247,7 +247,9 @@ class SelfPlayTrainer:
         checkpoint = torch.load(path, map_location = self.device, weights_only = True)
         self.model.load_state_dict(checkpoint["model_state_dict"])
         self.optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
-
+        for pg in self.optimizer.param_groups:
+            pg["lr"] = 3e-4
+            pg["weight_decay"] = 1e-4
         if load_buffer:
             if buffer_path is not None:
                 resolved_path = Path(buffer_path)
@@ -264,6 +266,7 @@ class SelfPlayTrainer:
                         f"Warning: default replay buffer not found at {resolved_path}; "
                         "continuing with an empty memory."
                     )
+
         return checkpoint["iteration"] + 1
 
     def save_checkpoint(self, iteration: int, save_buffer=True):
