@@ -30,7 +30,7 @@ def c4():
     sym_idx = 3 #win_diag, asymmetric
     boards = pos_boards + [trap_board, pos_boards[sym_idx][:,::-1].copy()]
 
-    ckpt = torch.load("c4_outputs/ckpt_c4/model_iter_57.pt",map_location="cpu",weights_only=True)
+    ckpt = torch.load("c4_outputs/run_2/ckpt_c4/model_iter_119.pt",map_location="cpu",weights_only=True)
     model = ResNet(game, num_res_blocks=4, C=64).to(device)
     model.load_state_dict(ckpt["model_state_dict"])
     model.eval()
@@ -49,7 +49,9 @@ def c4():
     targets = [col for _,_,col,_ in POSITIVE_PROBES]
     val_checks = [(i, t) for i, (_,_,_,t) in enumerate(POSITIVE_PROBES) if t is not None]
     trap_col = TRAP_PROBE[2]    
-    
+
+
+
     return {
         "top1_acc": sum(int(pis[i].argmax() == targets[i]) for i in range(k)) /k,#coarse, Higher is better
         "target_mass": float(np.mean([pis[i, targets[i]] for i in range(k)])),#finer higher is better

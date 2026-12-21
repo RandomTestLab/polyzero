@@ -8,7 +8,7 @@ from model import ResNet
 from alpha_mcts import AMCTS
 
 
-def make_agents(game, model):
+def make_agents(game, model1, model2=None):
     args = {
         "checkpoint_dir": "ckpt_Connect_Four",
         "games_per_iter": 60,
@@ -26,9 +26,14 @@ def make_agents(game, model):
     amcts = AMCTS(
         game,
         args,
-        model
+        model1
     )
-    vanilla_mcts = MCTS(game, {"C": 2.0, "num_searches": 25})
+    #args["num_searches"]=150
+    if model2 is not None:
+        amcts2 = AMCTS(game,
+                       args,
+                       model2)
+    vanilla_mcts = MCTS(game, {"C": 2.0, "num_searches": 150})
 
     def random_agent(canonical_state):
         valid = np.where(game.get_valid_moves(canonical_state) == 1)[0]
@@ -52,27 +57,45 @@ def make_agents(game, model):
         probs = vanilla_mcts.search(canonical_state)
         return int(np.argmax(probs))
 
-    return raw_net_agent, amcts_agent, random_agent, vanilla_mcts_agent
+    def amcts2_agent(canonical_state):
+        probs = amcts2.search(canonical_state, add_noise=False)
+        return int(np.argmax(probs))
+    if model2 is None:
+        return raw_net_agent, amcts_agent, random_agent, vanilla_mcts_agent
+    else:
+        return raw_net_agent, amcts_agent, random_agent, vanilla_mcts_agent, amcts2_agent
 
 
 def run_arena(game, agent_a, agent_b, num_games=50):
     assert num_games % 2 == 0, "Use an even number of games for color balance."
     stats = {1: [0, 0, 0], -1: [0, 0, 0]}  # color -> [W, D, L] for agent_a
-    EVAL_OPENINGS = [
+    """     EVAL_OPENINGS = [
     (),        # Tests true move-1 opening choice
     (3, 3), (3, 2), (3, 1), (3, 0),  # Best P1 open vs. all 4 unique replies
     (2, 3), (2, 2), (2, 4), (2, 1),  # Second-best P1 open (draw lines)
     (1, 3), (1, 2), (1, 4),          # Off-center P1 (tests punishment)
     (0, 3), (0, 2), (0, 0),          # Edge P1 (tests punishment)
+    ] """
+    EVAL_OPENINGS = [
+    # c1 = 0 (edge — theoretically P2 winning, tests OOD conversion & defense)
+    (0, 0), (0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6),
+    # c1 = 1 (outer — theoretically P2 winning)
+    (1, 0), (1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6),
+    # c1 = 2 (off-center — theoretically drawn with best play)
+    (2, 0), (2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6),
+    # c1 = 3 (center — theoretically P1 winning; c2 > 3 mirrors c2 < 3)
+    (3, 0), (3, 1), (3, 2), (3, 3), 
+    
+    
     ]
     for i in range(num_games):
         a_color = 1 if i < num_games // 2 else -1
         state = game.get_initial_state()
-        if i != 0 and i!=1:
+        """         if i != 0 and i!=1:
             state = game.get_next_state(state, EVAL_OPENINGS[i//2][0])
             state = game.flip_perspective(state)
             state = game.get_next_state(state, EVAL_OPENINGS[i//2][1])
-            state = game.flip_perspective(state)
+            state = game.flip_perspective(state) """
 
         current_player = 1
 
@@ -104,26 +127,31 @@ def run_arena(game, agent_a, agent_b, num_games=50):
 
 
 if __name__ == "__main__":
-    np.random.seed(42)
-    random.seed(42)
-    torch.manual_seed(42)
+    np.random.seed(0)
+    random.seed(0)
+    torch.manual_seed(0)
 
     game = ConnectFour()
     model = ResNet(game, num_res_blocks=4, C=64)
-    ckpt = torch.load("c4_outputs/ckpt_c4/model_iter_59.pt", map_location="cpu", weights_only=True)
+    model2 = ResNet(game, num_res_blocks=4, C=64)
+    ckpt = torch.load("c4_outputs/run_2/ckpt_c4/model_iter_119.pt", map_location="cpu", weights_only=True)
     model.load_state_dict(ckpt["model_state_dict"] if "model_state_dict" in ckpt else ckpt)
+    ckpt2 = torch.load("c4_outputs/ckpt_c4/model_iter_57.pt", map_location="cpu", weights_only=True)
+    model2.load_state_dict(ckpt2["model_state_dict"] if "model_state_dict" in ckpt2 else ckpt2)
     model.eval()
+    model2.eval()
 
-    raw_net, amcts_25, rand_bot, vanilla_bot = make_agents(game, model)
+    raw_net, amcts_25, rand_bot, vanilla_bot, amcts57 = make_agents(game, model, model2)
 
     matchups = [
         ("Raw Net (sims=0) vs Random", raw_net, rand_bot),
-        ("AMCTS (sims=25) vs Random", amcts_25, rand_bot),
-        ("AMCTS (sims=25) vs Vanilla MCTS (150)", amcts_25, vanilla_bot),
+        #("AMCTS (sims=25) vs Random", amcts_25, rand_bot),
+        #("AMCTS (sims=25) vs Vanilla MCTS (150)", amcts_25, vanilla_bot),
+        ("AMCTS (iter=119) vs AMCTS (iter=57)", amcts_25, amcts57)
     ]
 
     for label, a, b in matchups:
-        res = run_arena(game, a, b, num_games=30)
+        res = run_arena(game, a, b, num_games=50)
         w, d, l = res["total"]
         total = w + d + l
         score = (w + 0.5 * d) / total if total > 0 else 0.0

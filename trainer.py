@@ -10,6 +10,7 @@ import random
 import os
 import time
 from pathlib import Path
+from torch.optim.lr_scheduler import MultiStepLR
 
 class SPG:
     def __init__(self, game):
@@ -40,6 +41,12 @@ class SelfPlayTrainer:
         self.buffer_size = self.args["buffer_size"]
         self.batch_size = self.args["batch_size"]
         self.epochs_per_iter = self.args["epochs_per_iter"]
+
+        self.scheduler = MultiStepLR(
+            self.optimizer,
+            milestones=self.args.get("lr_milestones", [60,95],
+            gamma=self.args.get("lr_gamma", 0.3))
+        )
 
     @property
     def device(self) -> torch.device:
@@ -85,7 +92,7 @@ class SelfPlayTrainer:
                         outcome = value if hist_player == player else -value
                         return_memory.append((hist_state, hist_pi, outcome))
                         if self.augment_symmetry:
-                            return_memory.append((hist_state[:, ::-1].copy(), hist_pi[::-1].copy(), outcome))   #Connect-4 is LR symmetric
+                            return_memory.append((hist_state[..., ::-1].copy(), hist_pi[::-1].copy(), outcome))   #Connect-4 is LR symmetric
                     active_spgs.pop(i)
                 else:
                     spg.state = self.game.flip_perspective(spg.state)
@@ -200,8 +207,10 @@ class SelfPlayTrainer:
             policy_loss, value_loss = self.train(self.memory)
 
             train_time = time.perf_counter() -t1
+            current_lr = self.optimizer.param_groups[0]["lr"]
+            self.scheduler.step()
 
-            print(f"iter:{iteration} buf:{len(self.memory)} W/D/L:{outcomes[1]}/{outcomes[0]}/{outcomes[-1]} plies:{plies/self.games_per_iter :.1f} p_loss:{policy_loss:.4f} v_loss:{value_loss:.4f} sp:{self_play_time:.2f}s tr:{train_time:.2f}s")
+            print(f"iter:{iteration} buf:{len(self.memory)} W/D/L:{outcomes[1]}/{outcomes[0]}/{outcomes[-1]} plies:{plies/self.games_per_iter :.1f} lr:{current_lr:.1e} p_loss:{policy_loss:.4f} v_loss:{value_loss:.4f} sp:{self_play_time:.2f}s tr:{train_time:.2f}s")
 
             self.save_checkpoint(iteration, save_buffer=True)
 
@@ -247,9 +256,6 @@ class SelfPlayTrainer:
         checkpoint = torch.load(path, map_location = self.device, weights_only = True)
         self.model.load_state_dict(checkpoint["model_state_dict"])
         self.optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
-        for pg in self.optimizer.param_groups:
-            pg["lr"] = 3e-4
-            pg["weight_decay"] = 1e-4
         if load_buffer:
             if buffer_path is not None:
                 resolved_path = Path(buffer_path)
