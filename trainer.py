@@ -44,9 +44,10 @@ class SelfPlayTrainer:
 
         self.scheduler = MultiStepLR(
             self.optimizer,
-            milestones=self.args.get("lr_milestones", [60,95],
-            gamma=self.args.get("lr_gamma", 0.3))
+            milestones=self.args.get("lr_milestones", [60,95]),
+            gamma=self.args.get("lr_gamma", 0.3)
         )
+        
 
     @property
     def device(self) -> torch.device:

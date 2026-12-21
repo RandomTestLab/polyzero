@@ -33,6 +33,6 @@ def train():
     mcts = AMCTS(game, args=args, model=model) 
     trainer = SelfPlayTrainer(game, model, optimizer, mcts , args)
 
-    trainer.learn(resume_path="/kaggle/input/notebooks/rj54321/notebook9d35695c44/ckpt_c4/model_iter_57.pt", load_buffer=True)
+    trainer.learn()
 if __name__ == "__main__":
     train()
