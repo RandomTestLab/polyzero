@@ -29,7 +29,8 @@ class SelfPlayTrainer:
         self.args = args
         self.scheduler = scheduler
         self.memory =  collections.deque(maxlen = self.args["buffer_size"])
-        
+
+        self.start_iteration = 0
         self.checkpoint_dir = self.args["checkpoint_dir"]
         self.games_per_iter = self.args["games_per_iter"]
         self.num_parallel_games = self.args["num_parallel_games"]
@@ -180,9 +181,8 @@ class SelfPlayTrainer:
         return total_policy_loss / num_batches, total_value_loss / num_batches
 
     def learn(self):
-        start_iteration = 0
 
-        for iteration in range(start_iteration, self.num_iterations):  
+        for iteration in range(self.start_iteration, self.num_iterations):  
             self.model.eval()
             games_remaining = self.games_per_iter
             outcomes = {1: 0, 0: 0, -1: 0}
@@ -277,7 +277,7 @@ class SelfPlayTrainer:
                         "continuing with an empty memory."
                     )
 
-        return checkpoint["iteration"] + 1
+        self.start_iteration = checkpoint["iteration"] + 1
 
     def save_checkpoint(self, iteration: int, save_buffer=True):
         os.makedirs(self.checkpoint_dir, exist_ok = True)
