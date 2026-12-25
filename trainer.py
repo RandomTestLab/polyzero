@@ -21,12 +21,13 @@ class SPG:
 
 
 class SelfPlayTrainer:
-    def __init__(self, game, model, optimizer, mcts, args):
+    def __init__(self, game, model, optimizer, mcts, args, scheduler=None):
         self.game = game
-        self.model =model
+        self.model = model
         self.optimizer = optimizer
         self.mcts = mcts
         self.args = args
+        self.scheduler = scheduler
         self.memory =  collections.deque(maxlen = self.args["buffer_size"])
         
         self.checkpoint_dir = self.args["checkpoint_dir"]
@@ -178,10 +179,8 @@ class SelfPlayTrainer:
                 num_batches+=1
         return total_policy_loss / num_batches, total_value_loss / num_batches
 
-    def learn(self, resume_path: str | None = None, load_buffer=True):
+    def learn(self):
         start_iteration = 0
-        if resume_path is not None:
-            start_iteration = self.load_checkpoint(resume_path, load_buffer)
 
         for iteration in range(start_iteration, self.num_iterations):  
             self.model.eval()
@@ -209,7 +208,8 @@ class SelfPlayTrainer:
 
             train_time = time.perf_counter() -t1
             current_lr = self.optimizer.param_groups[0]["lr"]
-            self.scheduler.step()
+            if self.scheduler is not None:
+                self.scheduler.step()
 
             print(f"iter:{iteration} buf:{len(self.memory)} W/D/L:{outcomes[1]}/{outcomes[0]}/{outcomes[-1]} plies:{plies/self.games_per_iter :.1f} lr:{current_lr:.1e} p_loss:{policy_loss:.4f} v_loss:{value_loss:.4f} sp:{self_play_time:.2f}s tr:{train_time:.2f}s")
 
@@ -253,10 +253,13 @@ class SelfPlayTrainer:
             ),maxlen=maxlen
 
         )
-    def load_checkpoint(self, path, load_buffer=True, buffer_path=None):
+    def load_checkpoint(self, path, load_optimizer=None, load_scheduler=None, load_buffer=True, buffer_path=None):
         checkpoint = torch.load(path, map_location = self.device, weights_only = True)
         self.model.load_state_dict(checkpoint["model_state_dict"])
-        self.optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
+        if load_optimizer and "optimizer_state_dict" in checkpoint:
+            self.optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
+        if load_scheduler and "scheduler_state_dict" in checkpoint:
+            self.scheduler.load_state_dict(checkpoint["scheduler_state_dict"])
         if load_buffer:
             if buffer_path is not None:
                 resolved_path = Path(buffer_path)
@@ -288,7 +291,8 @@ class SelfPlayTrainer:
         torch.save({"iteration": int(iteration),
                     "model_state_dict": self.model.state_dict(),
                     "optimizer_state_dict": self.optimizer.state_dict(),
-                    "args": safe_args}, tmp_path)
+                    "args": safe_args,
+                    "scheduler_state_dict": self.scheduler.state_dict(),}, tmp_path)
         os.replace(tmp_path, final_path)
         if save_buffer:
             buffer_path = os.path.join(self.checkpoint_dir, "latest_buffer.npz")

@@ -66,7 +66,7 @@ def make_agents(game, model1, model2=None):
         return raw_net_agent, amcts_agent, random_agent, vanilla_mcts_agent, amcts2_agent
 
 
-def run_arena(game, agent_a, agent_b, num_games=50):
+def run_arena(game, agent_a, agent_b, num_games=52):
     assert num_games % 2 == 0, "Use an even number of games for color balance."
     stats = {1: [0, 0, 0], -1: [0, 0, 0]}  # color -> [W, D, L] for agent_a
     """     EVAL_OPENINGS = [
@@ -77,6 +77,7 @@ def run_arena(game, agent_a, agent_b, num_games=50):
     (0, 3), (0, 2), (0, 0),          # Edge P1 (tests punishment)
     ] """
     EVAL_OPENINGS = [
+    (),
     # c1 = 0 (edge — theoretically P2 winning, tests OOD conversion & defense)
     (0, 0), (0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6),
     # c1 = 1 (outer — theoretically P2 winning)
@@ -91,11 +92,11 @@ def run_arena(game, agent_a, agent_b, num_games=50):
     for i in range(num_games):
         a_color = 1 if i < num_games // 2 else -1
         state = game.get_initial_state()
-        """         if i != 0 and i!=1:
+        if i != 0 and i!=1:
             state = game.get_next_state(state, EVAL_OPENINGS[i//2][0])
             state = game.flip_perspective(state)
             state = game.get_next_state(state, EVAL_OPENINGS[i//2][1])
-            state = game.flip_perspective(state) """
+            state = game.flip_perspective(state)
 
         current_player = 1
 
@@ -133,10 +134,10 @@ if __name__ == "__main__":
 
     game = ConnectFour()
     model = ResNet(game, num_res_blocks=4, C=64)
-    model2 = ResNet(game, num_res_blocks=4, C=64)
-    ckpt = torch.load("c4_outputs/run_2/ckpt_c4/model_iter_119.pt", map_location="cpu", weights_only=True)
+    model2 = ResNet(game, num_res_blocks=6, C=128)
+    ckpt = torch.load("c4_outputs/ckpt_c4/model_iter_119.pt", map_location="cpu", weights_only=True)
     model.load_state_dict(ckpt["model_state_dict"] if "model_state_dict" in ckpt else ckpt)
-    ckpt2 = torch.load("c4_outputs/ckpt_c4/model_iter_57.pt", map_location="cpu", weights_only=True)
+    ckpt2 = torch.load("c4_outputs/six_128/ckpt_c4/model_iter_85.pt", map_location="cpu", weights_only=True)
     model2.load_state_dict(ckpt2["model_state_dict"] if "model_state_dict" in ckpt2 else ckpt2)
     model.eval()
     model2.eval()
@@ -151,7 +152,7 @@ if __name__ == "__main__":
     ]
 
     for label, a, b in matchups:
-        res = run_arena(game, a, b, num_games=50)
+        res = run_arena(game, a, b, num_games=52)
         w, d, l = res["total"]
         total = w + d + l
         score = (w + 0.5 * d) / total if total > 0 else 0.0
