@@ -133,11 +133,11 @@ if __name__ == "__main__":
     torch.manual_seed(0)
 
     game = ConnectFour()
-    model = ResNet(game, num_res_blocks=4, C=64)
-    model2 = ResNet(game, num_res_blocks=6, C=128)
-    ckpt = torch.load("c4_outputs/ckpt_c4/model_iter_119.pt", map_location="cpu", weights_only=True)
+    model = ResNet(game, num_res_blocks=6, C=128)
+    model2 = ResNet(game, num_res_blocks=4, C=64)
+    ckpt = torch.load("c4_outputs/six_128/ckpt_c4/model_iter_199.pt", map_location="cpu", weights_only=True)
     model.load_state_dict(ckpt["model_state_dict"] if "model_state_dict" in ckpt else ckpt)
-    ckpt2 = torch.load("c4_outputs/six_128/ckpt_c4/model_iter_85.pt", map_location="cpu", weights_only=True)
+    ckpt2 = torch.load("c4_outputs/ckpt_c4/model_iter_199.pt", map_location="cpu", weights_only=True)
     model2.load_state_dict(ckpt2["model_state_dict"] if "model_state_dict" in ckpt2 else ckpt2)
     model.eval()
     model2.eval()
@@ -147,8 +147,8 @@ if __name__ == "__main__":
     matchups = [
         ("Raw Net (sims=0) vs Random", raw_net, rand_bot),
         #("AMCTS (sims=25) vs Random", amcts_25, rand_bot),
-        #("AMCTS (sims=25) vs Vanilla MCTS (150)", amcts_25, vanilla_bot),
-        ("AMCTS (iter=119) vs AMCTS (iter=57)", amcts_25, amcts57)
+        ("AMCTS (sims=25) vs Vanilla MCTS (150)", amcts_25, vanilla_bot),
+        #("AMCTS (iter=119) vs AMCTS (iter=199)", amcts_25, amcts57)
     ]
 
     for label, a, b in matchups:

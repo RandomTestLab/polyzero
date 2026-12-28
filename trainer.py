@@ -11,7 +11,7 @@ import os
 import time
 from pathlib import Path
 from torch.optim.lr_scheduler import MultiStepLR
-
+from self_play_pool import SelfPlayPool
 class SPG:
     def __init__(self, game):
         self.state = game.get_initial_state()
@@ -29,6 +29,7 @@ class SelfPlayTrainer:
         self.args = args
         self.scheduler = scheduler
         self.memory =  collections.deque(maxlen = self.args["buffer_size"])
+        self.model_cfg = self.args["model_cfg"]
 
         self.start_iteration = 0
         self.checkpoint_dir = self.args["checkpoint_dir"]
@@ -181,39 +182,35 @@ class SelfPlayTrainer:
         return total_policy_loss / num_batches, total_value_loss / num_batches
 
     def learn(self):
+        use_cuda = next(self.model.parameters()).device.type == "cuda"
+        base_seed = self.args.get("seed", 0)
+        with SelfPlayPool(
+            use_cuda=use_cuda,
+            game_cls=type(self.game),
+            model_cfg=self.model_cfg,
+            args=self.args,
+            num_workers=self.args.get("num_workers", 4),
+        ) as pool:
+            for iteration in range(self.start_iteration, self.num_iterations):  
+                t0 = time.perf_counter()
+                examples, outcomes, plies = pool.collect(iteration, self.model, self.games_per_iter, base_seed)
+                self.memory.extend(examples)
 
-        for iteration in range(self.start_iteration, self.num_iterations):  
-            self.model.eval()
-            games_remaining = self.games_per_iter
-            outcomes = {1: 0, 0: 0, -1: 0}
-            plies = 0
-            t0 = time.perf_counter()
-            with torch.no_grad():
-                while games_remaining > 0:
-                    batch_games = min(games_remaining, self.num_parallel_games)
-                    batch_examples, batch_outcomes, batch_plies = self.self_play(batch_games)
-                    self.memory.extend(batch_examples)
-
-                    for k in (1, 0, -1):
-                        outcomes[k] += batch_outcomes[k]
-
-                    plies+= batch_plies
-                    games_remaining -= batch_games
                 self_play_time = time.perf_counter() - t0
-            
-            if len(self.memory) < 2: continue
-            t1 = time.perf_counter()
+                
+                if len(self.memory) < 2: continue
+                t1 = time.perf_counter()
 
-            policy_loss, value_loss = self.train(self.memory)
+                policy_loss, value_loss = self.train(self.memory)
 
-            train_time = time.perf_counter() -t1
-            current_lr = self.optimizer.param_groups[0]["lr"]
-            if self.scheduler is not None:
-                self.scheduler.step()
+                train_time = time.perf_counter() -t1
+                current_lr = self.optimizer.param_groups[0]["lr"]
+                if self.scheduler is not None:
+                    self.scheduler.step()
 
-            print(f"iter:{iteration} buf:{len(self.memory)} W/D/L:{outcomes[1]}/{outcomes[0]}/{outcomes[-1]} plies:{plies/self.games_per_iter :.1f} lr:{current_lr:.1e} p_loss:{policy_loss:.4f} v_loss:{value_loss:.4f} sp:{self_play_time:.2f}s tr:{train_time:.2f}s")
+                print(f"iter:{iteration} buf:{len(self.memory)} W/D/L:{outcomes[1]}/{outcomes[0]}/{outcomes[-1]} plies:{plies/self.games_per_iter :.1f} lr:{current_lr:.1e} p_loss:{policy_loss:.4f} v_loss:{value_loss:.4f} sp:{self_play_time:.2f}s tr:{train_time:.2f}s")
 
-            self.save_checkpoint(iteration, save_buffer=True)
+                self.save_checkpoint(iteration, save_buffer=True)
 
     def _save_buffer(self, path: str | Path):
         if len(self.memory) == 0:

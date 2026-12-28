@@ -30,8 +30,8 @@ def c4():
     sym_idx = 3 #win_diag, asymmetric
     boards = pos_boards + [trap_board, pos_boards[sym_idx][:,::-1].copy()]
 
-    ckpt = torch.load("c4_outputs/six_128/ckpt_c4/model_iter_85.pt",map_location="cpu",weights_only=True)
-    model = ResNet(game, num_res_blocks=6, C=128).to(device)
+    ckpt = torch.load("c4_outputs/ckpt_c4/model_iter_199.pt",map_location="cpu",weights_only=True)
+    model = ResNet(game, num_res_blocks=4, C=64).to(device)
     model.load_state_dict(ckpt["model_state_dict"])
     model.eval()
 
@@ -48,9 +48,16 @@ def c4():
     k = len(POSITIVE_PROBES)
     targets = [col for _,_,col,_ in POSITIVE_PROBES]
     val_checks = [(i, t) for i, (_,_,_,t) in enumerate(POSITIVE_PROBES) if t is not None]
-    trap_col = TRAP_PROBE[2]    
+    trap_col = TRAP_PROBE[2] 
 
-
+    b2 = game.get_next_state(game.get_initial_state(), 2) * -1
+    b4 = game.get_next_state(game.get_initial_state(), 4) * -1
+    assert np.array_equal(b2[:, ::-1], b4)
+    states = game.get_encoded_state(np.asarray([b2,b4]))
+    logits,_ = model(torch.tensor(states))
+    prior = torch.softmax(logits, dim=-1).cpu().numpy()
+    print(prior[0],prior[1])
+    # Run model.eval() on [b2, b4] and print both priors
 
     return {
         "top1_acc": sum(int(pis[i].argmax() == targets[i]) for i in range(k)) /k,#coarse, Higher is better
